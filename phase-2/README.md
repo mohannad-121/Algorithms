@@ -13,33 +13,45 @@ These two algorithms are closely related because both are used to find paths in 
 
 ## Runnable Demonstration
 
-This phase now includes an executable Python example that runs both algorithms on the same weighted graph and prints:
+This phase now includes an executable Java example that runs both algorithms on selectable weighted graphs and prints:
 
 - the shortest path,
 - the total path cost,
 - the number of expanded nodes,
-- and the order in which nodes were explored.
+- the order in which nodes were explored,
+- and a short note explaining how the heuristic affected A* on the chosen graph.
 
 ### How to Run
 
 From the repository root, run:
 
 ```powershell
-./.venv/Scripts/python.exe phase-2/algorithms_demo.py
+javac phase-2/AlgorithmComparisonDemo.java
+java -cp phase-2 AlgorithmComparisonDemo
 ```
 
 ### What the Demo Shows
 
 - **Dijkstra's algorithm** expands nodes by the smallest known distance from the start.
 - **A*** expands nodes by the score `f(n) = g(n) + h(n)` using a Euclidean-distance heuristic.
-- Both algorithms return the same optimal path on the sample graph, but A* typically explores fewer nodes because it is guided toward the goal.
+- **Graph 1** uses coordinates that make the heuristic informative, so A* usually expands fewer nodes.
+- **Graph 2** uses a weaker coordinate layout, so A* still finds the optimal path but behaves more like Dijkstra.
+- A terminal menu lets the instructor choose the graph, the start node, and the goal node during the presentation.
 
 ### Sample Output
 
 ```text
-Phase 2 executable comparison: Dijkstra vs A*
-Start node: A
-Goal node: H
+Choose a demo graph:
+1. Campus Route Graph
+2. Warehouse Route Graph
+Enter choice: 1
+
+Available nodes: A, B, C, D, E, F, G, H
+Enter start node: A
+Enter goal node: H
+
+Graph: Campus Route Graph
+Heuristic note: Euclidean distance is informative here, so A* tends to focus on the goal.
 
 Dijkstra's Algorithm
     Path: A -> C -> B -> D -> E -> F -> H
@@ -53,6 +65,20 @@ A* Search Algorithm
     Expanded nodes: 7
     Expansion order: A, C, B, D, E, F, H
 ```
+
+### Demo Graphs
+
+#### Graph 1: Campus Route Graph
+
+- Uses a clean geometric layout.
+- The Euclidean heuristic is close to the actual remaining distance.
+- A* is more selective and usually explores fewer nodes.
+
+#### Graph 2: Warehouse Route Graph
+
+- Uses a layout where coordinates are less aligned with the cheapest weighted route.
+- The Euclidean heuristic is weaker.
+- A* still returns the optimal path, but often loses part of its speed advantage.
 
 ## Algorithm 1: Dijkstra's Algorithm
 

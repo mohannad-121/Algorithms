@@ -97,5 +97,5 @@
   <text x="810" y="665" text-anchor="middle" class="cost">2</text>
   <text x="930" y="665" text-anchor="middle" class="cost">2</text>
 
-  <text x="600" y="727" text-anchor="middle" class="small">In the Python demo, both algorithms return the same optimal route cost, but A* uses goal direction to reduce unnecessary exploration.</text>
+  <text x="600" y="727" text-anchor="middle" class="small">In the Java demo, both algorithms return the same optimal route cost, but A* uses goal direction to reduce unnecessary exploration.</text>
 </svg>
