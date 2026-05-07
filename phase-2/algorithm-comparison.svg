@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Dijkstra and A* comparison</title>
+  <desc id="desc">A visual comparison showing how Dijkstra and A* choose nodes and what each algorithm is best suited for.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ea"/>
+      <stop offset="100%" stop-color="#dcecf2"/>
+    </linearGradient>
+    <linearGradient id="leftCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7d6"/>
+      <stop offset="100%" stop-color="#ffe39d"/>
+    </linearGradient>
+    <linearGradient id="rightCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbf5e8"/>
+      <stop offset="100%" stop-color="#9edfbf"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 34px Georgia, serif; fill: #16212b; }
+      .subtitle { font: 400 18px 'Trebuchet MS', sans-serif; fill: #31485a; }
+      .cardTitle { font: 700 28px Georgia, serif; fill: #16212b; }
+      .label { font: 700 18px 'Trebuchet MS', sans-serif; fill: #1a2d38; }
+      .body { font: 400 17px 'Trebuchet MS', sans-serif; fill: #223643; }
+      .small { font: 400 15px 'Trebuchet MS', sans-serif; fill: #39515f; }
+      .node { font: 700 18px 'Trebuchet MS', sans-serif; fill: #10202a; }
+      .cost { font: 700 15px 'Trebuchet MS', sans-serif; fill: #7a3d00; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg)" rx="24"/>
+  <text x="600" y="60" text-anchor="middle" class="title">Dijkstra's Algorithm vs A* Search</text>
+  <text x="600" y="95" text-anchor="middle" class="subtitle">Both find shortest paths, but A* uses a heuristic to move toward the goal.</text>
+
+  <rect x="45" y="130" width="515" height="580" rx="26" fill="url(#leftCard)" stroke="#d4b152" stroke-width="2"/>
+  <rect x="640" y="130" width="515" height="580" rx="26" fill="url(#rightCard)" stroke="#5aa779" stroke-width="2"/>
+
+  <text x="90" y="180" class="cardTitle">Dijkstra</text>
+  <text x="685" y="180" class="cardTitle">A*</text>
+
+  <text x="90" y="220" class="label">Decision rule</text>
+  <text x="90" y="248" class="body">Pick the node with the smallest known distance from start.</text>
+  <text x="90" y="282" class="small">Priority = g(n)</text>
+
+  <text x="685" y="220" class="label">Decision rule</text>
+  <text x="685" y="248" class="body">Pick the node with the best estimated total route.</text>
+  <text x="685" y="282" class="small">Priority = g(n) + h(n)</text>
+
+  <text x="90" y="335" class="label">Behavior</text>
+  <text x="90" y="363" class="body">Explores outward in a broad, systematic way.</text>
+  <text x="90" y="397" class="body">Very strong for general shortest-path problems.</text>
+
+  <text x="685" y="335" class="label">Behavior</text>
+  <text x="685" y="363" class="body">Uses a heuristic to aim the search toward the goal.</text>
+  <text x="685" y="397" class="body">Very effective for targeted pathfinding.</text>
+
+  <text x="90" y="450" class="label">Typical strength</text>
+  <text x="90" y="478" class="body">Reliable when edge weights are non-negative.</text>
+  <text x="90" y="512" class="body">No heuristic is required.</text>
+
+  <text x="685" y="450" class="label">Typical strength</text>
+  <text x="685" y="478" class="body">Often visits fewer nodes on the way to one target.</text>
+  <text x="685" y="512" class="body">A good heuristic improves speed.</text>
+
+  <text x="90" y="565" class="label">Best use cases</text>
+  <text x="90" y="593" class="body">Routing tables, network analysis, general graphs.</text>
+
+  <text x="685" y="565" class="label">Best use cases</text>
+  <text x="685" y="593" class="body">Games, robotics, maps, one-goal navigation.</text>
+
+  <text x="600" y="650" text-anchor="middle" class="label">Shared sample path on the demo graph</text>
+
+  <line x1="278" y1="680" x2="342" y2="680" stroke="#b07a00" stroke-width="4"/>
+  <line x1="398" y1="680" x2="462" y2="680" stroke="#b07a00" stroke-width="4"/>
+  <line x1="518" y1="680" x2="582" y2="680" stroke="#b07a00" stroke-width="4"/>
+  <line x1="638" y1="680" x2="702" y2="680" stroke="#b07a00" stroke-width="4"/>
+  <line x1="758" y1="680" x2="822" y2="680" stroke="#b07a00" stroke-width="4"/>
+
+  <circle cx="250" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+  <circle cx="370" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+  <circle cx="490" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+  <circle cx="610" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+  <circle cx="730" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+  <circle cx="850" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+  <circle cx="970" cy="680" r="28" fill="#fff8e6" stroke="#9c6a00" stroke-width="3"/>
+
+  <text x="250" y="686" text-anchor="middle" class="node">A</text>
+  <text x="370" y="686" text-anchor="middle" class="node">C</text>
+  <text x="490" y="686" text-anchor="middle" class="node">B</text>
+  <text x="610" y="686" text-anchor="middle" class="node">D</text>
+  <text x="730" y="686" text-anchor="middle" class="node">E</text>
+  <text x="850" y="686" text-anchor="middle" class="node">F</text>
+  <text x="970" y="686" text-anchor="middle" class="node">H</text>
+
+  <text x="330" y="665" text-anchor="middle" class="cost">2</text>
+  <text x="450" y="665" text-anchor="middle" class="cost">1</text>
+  <text x="570" y="665" text-anchor="middle" class="cost">5</text>
+  <text x="690" y="665" text-anchor="middle" class="cost">2</text>
+  <text x="810" y="665" text-anchor="middle" class="cost">2</text>
+  <text x="930" y="665" text-anchor="middle" class="cost">2</text>
+
+  <text x="600" y="727" text-anchor="middle" class="small">In the Python demo, both algorithms return the same optimal route cost, but A* uses goal direction to reduce unnecessary exploration.</text>
+</svg>

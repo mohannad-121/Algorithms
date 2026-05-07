@@ -1,5 +1,7 @@
 # Phase 2: Comparing Two Algorithms
 
+![Visual comparison of Dijkstra and A*](algorithm-comparison.svg)
+
 ## Selected Algorithms
 
 This phase compares two algorithms:
@@ -8,6 +10,49 @@ This phase compares two algorithms:
 2. **A* Search Algorithm** from outside the course, under the broader topic of Pathfinding Algorithms.
 
 These two algorithms are closely related because both are used to find paths in graphs. However, they differ in the way they guide the search toward the target.
+
+## Runnable Demonstration
+
+This phase now includes an executable Python example that runs both algorithms on the same weighted graph and prints:
+
+- the shortest path,
+- the total path cost,
+- the number of expanded nodes,
+- and the order in which nodes were explored.
+
+### How to Run
+
+From the repository root, run:
+
+```powershell
+./.venv/Scripts/python.exe phase-2/algorithms_demo.py
+```
+
+### What the Demo Shows
+
+- **Dijkstra's algorithm** expands nodes by the smallest known distance from the start.
+- **A*** expands nodes by the score `f(n) = g(n) + h(n)` using a Euclidean-distance heuristic.
+- Both algorithms return the same optimal path on the sample graph, but A* typically explores fewer nodes because it is guided toward the goal.
+
+### Sample Output
+
+```text
+Phase 2 executable comparison: Dijkstra vs A*
+Start node: A
+Goal node: H
+
+Dijkstra's Algorithm
+    Path: A -> C -> B -> D -> E -> F -> H
+    Total cost: 14
+    Expanded nodes: 8
+    Expansion order: A, C, B, D, E, F, G, H
+
+A* Search Algorithm
+    Path: A -> C -> B -> D -> E -> F -> H
+    Total cost: 14
+    Expanded nodes: 7
+    Expansion order: A, C, B, D, E, F, H
+```
 
 ## Algorithm 1: Dijkstra's Algorithm
 
