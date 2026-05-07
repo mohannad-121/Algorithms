@@ -30,6 +30,14 @@ javac phase-2/AlgorithmComparisonDemo.java
 java -cp phase-2 AlgorithmComparisonDemo
 ```
 
+Or use the one-command launcher:
+
+```powershell
+phase-2\run-demo.bat
+```
+
+In VS Code, you can also run the task named `Run Phase 2 Java Demo`.
+
 ### What the Demo Shows
 
 - **Dijkstra's algorithm** expands nodes by the smallest known distance from the start.
@@ -37,6 +45,7 @@ java -cp phase-2 AlgorithmComparisonDemo
 - **Graph 1** uses coordinates that make the heuristic informative, so A* usually expands fewer nodes.
 - **Graph 2** uses a weaker coordinate layout, so A* still finds the optimal path but behaves more like Dijkstra.
 - A terminal menu lets the instructor choose the graph, the start node, and the goal node during the presentation.
+- A batch launcher compiles and runs the Java program automatically for a live classroom demo.
 
 ### Sample Output
 

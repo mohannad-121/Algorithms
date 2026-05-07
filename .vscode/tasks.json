@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Phase 2 Java Demo",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"phase-2\\run-demo.bat"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}
